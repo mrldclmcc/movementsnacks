@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ec">
+  <meta name="description" content="A quiet, practical movement menu for short breaks during the workday.">
+  <title>Movement Menu — A Field Guide for the Workday</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f2ec;
+      --surface: #fffefa;
+      --surface-soft: #eeece4;
+      --ink: #222923;
+      --muted: #626b63;
+      --faint: #81877f;
+      --line: #d9dbd2;
+      --line-strong: #c7cbc1;
+      --forest: #263b32;
+      --forest-2: #344d41;
+      --rust: #a34f35;
+      --rust-soft: #f0e4dc;
+      --olive-soft: #e5e9df;
+      --gold: #d8b77a;
+      --focus: #9a5b18;
+      --radius: 14px;
+      --content: 1100px;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -5rem;
+      z-index: 20;
+      padding: .7rem 1rem;
+      color: white;
+      background: var(--forest);
+      border-radius: 8px;
+    }
+    .skip-link:focus { top: 1rem; }
+    .wrap { width: min(var(--content), calc(100% - 40px)); margin-inline: auto; }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(244, 242, 236, .94);
+    }
+    .header-inner {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: .72rem;
+      line-height: 1.2;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--forest);
+      border-radius: 50%;
+      color: var(--forest);
+      font-family: var(--serif);
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+    .top-nav { display: flex; align-items: center; gap: 1.15rem; }
+    .top-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+    .top-nav a:hover { color: var(--rust); }
+
+    .hero { padding: 3.4rem 0 2.4rem; }
+    .eyebrow {
+      margin: 0 0 .85rem;
+      color: var(--rust);
+      font-size: .68rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    h1 {
+      max-width: 750px;
+      margin-bottom: 1rem;
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+    .hero-copy {
+      max-width: 660px;
+      margin-bottom: 1.2rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.7;
+    }
+    .hero-rule {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--ink);
+      font-size: .86rem;
+      font-weight: 650;
+    }
+    .hero-rule::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--rust);
+    }
+
+    .picker-section { padding: .4rem 0 3.25rem; }
+    .picker-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 1.35rem;
+      color: #f8f6ef;
+      background: var(--forest);
+      border-radius: var(--radius);
+    }
+    .picker-panel::after {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      right: -86px;
+      top: -108px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .picker-kicker {
+      margin-bottom: .4rem;
+      color: #c6d1c6;
+      font-size: .67rem;
+      letter-spacing: .16em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .picker-title {
+      margin-bottom: .55rem;
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 5vw, 2.65rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.1;
+    }
+    .picker-intro {
+      max-width: 540px;
+      margin-bottom: 1.2rem;
+      color: #d7ded6;
+      font-size: .94rem;
+    }
+    .picker-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .8rem 1.1rem;
+    }
+    .primary-button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      padding: .75rem 1rem;
+      border: 1px solid #f1e8d8;
+      border-radius: 7px;
+      color: var(--forest);
+      background: #f4efe4;
+      font-size: .88rem;
+      font-weight: 750;
+      transition: background .15s ease, transform .15s ease;
+    }
+    .primary-button:hover { background: white; transform: translateY(-1px); }
+    .primary-button:active { transform: translateY(0); }
+    .button-arrow { font-size: 1.05rem; line-height: 1; }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      color: #e1e7df;
+      font-size: .82rem;
+      cursor: pointer;
+    }
+    .toggle-label input {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: var(--gold);
+    }
+    .picker-footnote {
+      margin: .85rem 0 0;
+      color: #bfcbbf;
+      font-size: .75rem;
+      line-height: 1.5;
+    }
+    .pick-result {
+      position: relative;
+      z-index: 1;
+      margin-top: 1.35rem;
+      padding: 1.2rem 0 0;
+      border-top: 1px solid rgba(255,255,255,.22);
+    }
+    .pick-result[hidden] { display: none; }
+    .pick-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .45rem;
+      margin-bottom: .55rem;
+    }
+    .pick-meta .tag { color: #e6ebdf; border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.07); }
+    .pick-name {
+      margin: 0 0 .45rem;
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 5vw, 2.4rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+    .pick-dose { margin: 0 0 .75rem; color: #e2e7df; font-size: .88rem; font-weight: 650; }
+    .pick-summary { max-width: 680px; margin: 0 0 .85rem; color: #d5ddd4; font-size: .92rem; }
+    .pick-steps { margin: 0 0 .8rem; padding-left: 1.25rem; color: #f2f2eb; font-size: .88rem; }
+    .pick-steps li { padding-left: .2rem; margin: .28rem 0; }
+    .pick-benefit { margin: 0; color: #c5d0c5; font-size: .82rem; }
+    .pick-empty {
+      margin: 0;
+      padding: 1rem 0 0;
+      border-top: 1px solid rgba(255,255,255,.2);
+      color: #e1e7df;
+      font-size: .9rem;
+    }
+
+    .menu-section { padding: 0 0 3.5rem; }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+      margin-bottom: 1.25rem;
+    }
+    .section-head h2, .plain-section h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 500;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+    }
+    .section-deck { max-width: 590px; margin: .5rem 0 0; color: var(--muted); font-size: .92rem; }
+    .search-wrap { position: relative; margin: 1.3rem 0 .85rem; }
+    .search-label { display: block; margin-bottom: .4rem; color: var(--muted); font-size: .76rem; font-weight: 700; }
+    .search-input {
+      width: 100%;
+      min-height: 46px;
+      padding: .68rem .85rem .68rem 2.6rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: .92rem;
+      appearance: none;
+    }
+    .search-input::placeholder { color: #8a9088; }
+    .search-icon {
+      position: absolute;
+      left: .9rem;
+      bottom: .88rem;
+      width: 13px;
+      height: 13px;
+      border: 1.5px solid var(--muted);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .search-icon::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 1.5px;
+      right: -5px;
+      bottom: -2px;
+      background: var(--muted);
+      transform: rotate(45deg);
+      transform-origin: left center;
+    }
+    .filters {
+      display: flex;
+      gap: .45rem;
+      overflow-x: auto;
+      padding: .2rem 0 .45rem;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-button {
+      flex: 0 0 auto;
+      min-height: 35px;
+      padding: .42rem .78rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 99px;
+      color: var(--muted);
+      background: transparent;
+      font-size: .77rem;
+      font-weight: 650;
+    }
+    .filter-button:hover { border-color: var(--forest-2); color: var(--ink); }
+    .filter-button[aria-pressed="true"] {
+      border-color: var(--forest);
+      color: #fff;
+      background: var(--forest);
+    }
+    .menu-status {
+      min-height: 1.4em;
+      margin: .55rem 0 .25rem;
+      color: var(--faint);
+      font-size: .76rem;
+    }
+    .movement-list { border-top: 1px solid var(--line-strong); }
+    .movement-card {
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+    }
+    .movement-card[hidden] { display: none; }
+    .movement-card summary {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr) 18px;
+      align-items: center;
+      gap: .7rem;
+      min-height: 84px;
+      padding: .95rem .15rem;
+      list-style: none;
+      cursor: pointer;
+    }
+    .movement-card summary::-webkit-details-marker { display: none; }
+    .movement-number {
+      align-self: start;
+      padding-top: .16rem;
+      color: #9b806d;
+      font-family: var(--serif);
+      font-size: .95rem;
+      font-style: italic;
+    }
+    .movement-main { min-width: 0; }
+    .movement-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; }
+    .movement-title {
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      line-height: 1.25;
+    }
+    .movement-summary-text { display: block; margin-top: .24rem; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+    .movement-dose {
+      display: block;
+      margin-top: .42rem;
+      color: #555e56;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+    .chevron {
+      width: 9px;
+      height: 9px;
+      border-right: 1.5px solid var(--muted);
+      border-bottom: 1.5px solid var(--muted);
+      transform: rotate(45deg);
+      transition: transform .16s ease;
+      justify-self: center;
+      margin-top: -.25rem;
+    }
+    details[open] .chevron { transform: rotate(225deg); margin-top: .25rem; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 21px;
+      padding: .12rem .45rem;
+      border: 1px solid #d6d9ce;
+      border-radius: 4px;
+      color: #5b665b;
+      background: var(--olive-soft);
+      font-size: .64rem;
+      line-height: 1.3;
+      font-weight: 750;
+      letter-spacing: .035em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .tag.impact { border-color: #e3cabe; color: #88432e; background: var(--rust-soft); }
+    .movement-detail {
+      padding: 0 1.3rem 1.35rem 2.9rem;
+      max-width: 780px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    .movement-detail p { margin: 0 0 .7rem; }
+    .detail-label {
+      display: block;
+      margin: .8rem 0 .35rem;
+      color: var(--ink);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .movement-detail ol { margin: .25rem 0 .85rem; padding-left: 1.2rem; }
+    .movement-detail li { margin: .28rem 0; padding-left: .15rem; }
+    .movement-detail .benefit { padding-left: .8rem; border-left: 2px solid #c9ab8c; color: #424d45; }
+    .movement-detail .caution { color: #81503c; }
+    .no-results {
+      padding: 1.5rem .2rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .plain-section {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+      padding: 2.1rem 0;
+      border-top: 1px solid var(--line-strong);
+    }
+    .plain-section p { max-width: 660px; margin: .55rem 0 0; color: var(--muted); font-size: .91rem; }
+    .principles-list { display: grid; grid-template-columns: 1fr; gap: .85rem; margin: 0; padding: 0; list-style: none; }
+    .principles-list li { display: grid; grid-template-columns: 28px 1fr; gap: .6rem; color: var(--muted); font-size: .85rem; }
+    .principles-list strong { color: var(--ink); font-weight: 700; }
+    .principle-no { color: var(--rust); font-family: var(--serif); font-size: .95rem; font-style: italic; }
+    .impact-note {
+      margin: 1.5rem 0 0;
+      padding: 1rem 1.1rem;
+      border-left: 3px solid var(--rust);
+      background: #eee9df;
+      color: #4d554e;
+      font-size: .84rem;
+    }
+    .impact-note strong { color: var(--ink); }
+    .references {
+      margin: 2rem 0 3rem;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .references summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .references summary::-webkit-details-marker { display: none; }
+    .references summary::after { content: "+"; color: var(--rust); font-family: var(--sans); font-size: 1.2rem; }
+    .references[open] summary::after { content: "−"; }
+    .references-content { max-width: 800px; padding: 0 0 1.25rem; color: var(--muted); font-size: .8rem; }
+    .references-content p { margin: 0 0 .8rem; }
+    .references-content ol { margin: .7rem 0 0; padding-left: 1.2rem; }
+    .references-content li { margin: .45rem 0; padding-left: .2rem; }
+    .references-content a { color: #78503d; text-decoration-thickness: 1px; text-underline-offset: 2px; overflow-wrap: anywhere; }
+    .site-footer { padding: 1.2rem 0 2rem; border-top: 1px solid var(--line); color: var(--faint); font-size: .74rem; }
+    .footer-inner { display: flex; flex-direction: column; gap: .35rem; }
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    @media (min-width: 720px) {
+      .wrap { width: min(var(--content), calc(100% - 64px)); }
+      .hero { padding: 4.8rem 0 3rem; }
+      .picker-panel { padding: 2rem 2.15rem; }
+      .section-head { flex-direction: row; align-items: end; justify-content: space-between; }
+      .section-head .section-deck { margin: 0; max-width: 410px; }
+      .search-wrap { max-width: 420px; }
+      .movement-card summary { grid-template-columns: 38px minmax(0, 1fr) 175px 18px; gap: .9rem; min-height: 88px; }
+      .movement-dose { margin: 0; text-align: right; }
+      .movement-detail { padding-left: 3.8rem; }
+      .plain-section { grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr); gap: 3rem; padding: 2.6rem 0; }
+      .principles-list { grid-template-columns: 1fr 1fr; column-gap: 1.4rem; }
+      .footer-inner { flex-direction: row; justify-content: space-between; }
+    }
+    @media (min-width: 980px) {
+      .picker-panel { padding: 2.25rem 2.6rem; }
+      .hero { padding-top: 5.4rem; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: min(100% - 30px, var(--content)); }
+      .top-nav { gap: .8rem; }
+      .top-nav a { font-size: .75rem; }
+      .brand { font-size: .65rem; letter-spacing: .1em; }
+      .brand-mark { width: 20px; height: 20px; }
+      .picker-panel { padding: 1.15rem; }
+      .movement-title { font-size: 1.18rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Movement Field Guide, home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Movement<br>Field Guide</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#menu">Browse</a>
+        <a href="#use-it">How to use</a>
+        <a href="#evidence">Evidence</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="page-title">
+      <p class="eyebrow">A movement menu for the workday</p>
+      <h1 id="page-title">A little movement,<br>often.</h1>
+      <p class="hero-copy">Short, low-equipment practices for the spaces between work. The menu draws on martial arts, traditional exercise, floor movement, and running drills. Choose one when you get up from your desk. Do it, then return to your day.</p>
+      <div class="hero-rule">You daily (hourly) menu.</div>
+    </section>
+
+    <section class="picker-section wrap" aria-labelledby="picker-heading">
+      <div class="picker-panel">
+        <p class="picker-kicker">When you get up</p>
+        <h2 class="picker-title" id="picker-heading">Choose one movement.</h2>
+        <p class="picker-intro">No schedule and no need to complete the list. Use the picker for a suggestion, or browse and choose for yourself.</p>
+        <div class="picker-controls">
+          <button class="primary-button" id="pick-button" type="button">
+            <span id="pick-button-text">Pick a movement</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <label class="toggle-label" for="include-impact">
+            <input id="include-impact" type="checkbox">
+            Include jumps and skips
+          </label>
+        </div>
+        <p class="picker-footnote">Jumping and skipping are left out of random picks unless you include them. They are occasional choices, not default movements for every break. The longer Sun Salutation stays in the menu rather than the quick picker.</p>
+        <div class="pick-result" id="pick-result" hidden></div>
+        <div class="sr-only" id="pick-announcement" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </section>
+
+    <section class="menu-section wrap" id="menu" aria-labelledby="menu-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The repertoire</p>
+          <h2 id="menu-heading">Browse the movements</h2>
+        </div>
+        <p class="section-deck">Open any entry for instructions, a suggested dose, and what it adds. The doses are starting points, not targets to chase.</p>
+      </div>
+
+      <div class="search-wrap">
+        <label class="search-label" for="movement-search">Find a movement</label>
+        <span class="search-icon" aria-hidden="true"></span>
+        <input class="search-input" id="movement-search" type="search" placeholder="Try “hip”, “jump”, or “balance”…" autocomplete="off">
+      </div>
+      <div class="filters" role="group" aria-label="Filter movements by type" id="filters">
+        <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-button" type="button" data-filter="stance" aria-pressed="false">Stances</button>
+        <button class="filter-button" type="button" data-filter="balance" aria-pressed="false">Balance</button>
+        <button class="filter-button" type="button" data-filter="locomotion" aria-pressed="false">Locomotion</button>
+        <button class="filter-button" type="button" data-filter="flow" aria-pressed="false">Flow</button>
+        <button class="filter-button" type="button" data-filter="floor" aria-pressed="false">Floor</button>
+        <button class="filter-button" type="button" data-filter="impact" aria-pressed="false">Impact</button>
+      </div>
+      <p class="menu-status" id="menu-status" aria-live="polite">17 movements</p>
+      <div class="movement-list" id="movement-list" aria-label="Movement entries"></div>
+      <p class="no-results" id="no-results" hidden>No movements match that search. Try another word or clear the filter.</p>
+    </section>
+
+    <section class="plain-section wrap" id="use-it" aria-labelledby="use-heading">
+      <div>
+        <p class="eyebrow">Use it well</p>
+        <h2 id="use-heading">A simple rule for the workday.</h2>
+        <p>When you leave your desk, choose one movement. A short, comfortable dose is enough. You do not need to turn a break into a circuit or make every movement strenuous. Over days and weeks, the variety is the point.</p>
+      </div>
+      <div>
+        <ul class="principles-list">
+          <li><span class="principle-no">01</span><span><strong>Keep it brief.</strong> Most entries take 20 seconds to two minutes. Stop while the movement is still controlled.</span></li>
+          <li><span class="principle-no">02</span><span><strong>Use a comfortable range.</strong> More depth, speed, or intensity is not automatically better.</span></li>
+          <li><span class="principle-no">03</span><span><strong>Prefer control.</strong> Smooth weight shifts and stable positions matter more than height, depth, or force.</span></li>
+          <li><span class="principle-no">04</span><span><strong>Use support.</strong> A desk, wall, or stable chair can make a movement easier to learn.</span></li>
+        </ul>
+        <div class="impact-note"><strong>About impact:</strong> Jumps, hops, and skips load the feet and lower legs differently from static holds and slow movements. Choose them less often, use a suitable non-slip surface, and stop if your landings become loud, uneven, or uncomfortable. If you have an injury or a condition that affects impact tolerance, choose a lower-impact entry and seek appropriate clinical guidance.</div>
+        <p class="section-deck" style="margin-top:.85rem">Stop if a movement causes sharp pain, numbness, dizziness, or a feeling of joint instability. Use a smaller range or support when needed.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="evidence" aria-labelledby="evidence-heading">
+      <details class="references">
+        <summary id="evidence-heading">Evidence and references</summary>
+        <div class="references-content">
+          <p>The evidence is uneven. Some complete practices have been studied over weeks or months; that does not prove that an occasional 30-second version has the same effect. Other entries are included because they rehearse useful physical skills, not because their specific benefits have been established in trials. The guide does not claim that traditional origins prove special physiological effects.</p>
+          <ol>
+            <li>Edwards, J. J., Wiles, J., and O'Driscoll, J. “Mechanisms for blood pressure reduction following isometric exercise training: a systematic review and meta-analysis.” <em>Journal of Hypertension</em> 40, no. 11 (2022): 2299–2306. <a href="https://doi.org/10.1097/HJH.0000000000003261" target="_blank" rel="noopener">doi:10.1097/HJH.0000000000003261</a>.</li>
+            <li>Suhara, H., Nariai, M., Kasai, T., and Shiraki, H. “The training effects of KOSHIWARI (SUMO squat) exercise.” <em>Japanese Journal of Athletic Training</em> 6, no. 2 (2021): 171–180. <a href="https://doi.org/10.24692/jsatj.6.2_171" target="_blank" rel="noopener">doi:10.24692/jsatj.6.2_171</a>.</li>
+            <li>Nishimoto, H., and Yamaguchi, T. “Effects of Shiko Training on Intrinsic Foot Muscles.” <em>Japanese Journal of Clinical Sports Medicine</em> 34, no. 1 (2026): 66–72. <a href="https://doi.org/10.57474/jjcsm.34.1_66" target="_blank" rel="noopener">doi:10.57474/jjcsm.34.1_66</a>.</li>
+            <li>National Center for Complementary and Integrative Health. “Tai Chi: What You Need To Know.” <a href="https://www.nccih.nih.gov/health/tai-chi-what-you-need-to-know" target="_blank" rel="noopener">NCCIH overview</a>.</li>
+            <li>Lin, H., Wan, M., Ye, Y., and Zheng, G. “Effects of Baduanjin exercise on the physical function of middle-aged and elderly people: a systematic review and meta-analysis of randomized controlled trials.” <em>BMC Complementary Medicine and Therapies</em> 23 (2023): 38. <a href="https://doi.org/10.1186/s12906-023-03866-4" target="_blank" rel="noopener">doi:10.1186/s12906-023-03866-4</a>.</li>
+            <li>“Multidimensional Effects of Suryanamaskar on Physical, Physiological, and Psychological Outcomes: A Systematic Review.” <a href="https://pubmed.ncbi.nlm.nih.gov/42450935/" target="_blank" rel="noopener">PubMed record</a>.</li>
+            <li>Kato, T., et al. “Effect of low-repetition jump training on bone mineral density in young women.” <em>Journal of Applied Physiology</em> 100, no. 3 (2006): 839–843. <a href="https://doi.org/10.1152/japplphysiol.00666.2005" target="_blank" rel="noopener">doi:10.1152/japplphysiol.00666.2005</a>.</li>
+            <li>Moran, J., et al. “The effects of plyometric jump training on lower-limb stiffness in healthy individuals: A meta-analytical comparison.” <em>Journal of Sport and Health Science</em> 12, no. 2 (2023): 236–245. <a href="https://doi.org/10.1016/j.jshs.2021.05.005" target="_blank" rel="noopener">doi:10.1016/j.jshs.2021.05.005</a>.</li>
+            <li>Torres-Banduc, M., et al. “Minimum effective plyometric training volume in sedentary individuals: Impact on lower limb viscoelastic properties and functional performance in a randomised controlled trial.” <em>Journal of Sports Sciences</em> (2024). <a href="https://doi.org/10.1080/02640414.2024.2413327" target="_blank" rel="noopener">doi:10.1080/02640414.2024.2413327</a>.</li>
+            <li>Mues, J. P., Flohr, S., and Kurpiers, N. “The Influence of Workplace-Integrated Exercise Snacks on Cognitive Performance in Sedentary Middle-Aged Adults—A Randomized Pilot Study.” <em>Sports</em> 13, no. 6 (2025): 186. <a href="https://doi.org/10.3390/sports13060186" target="_blank" rel="noopener">doi:10.3390/sports13060186</a>.</li>
+            <li>Abran, G., et al. “A comparison of foot and ankle biomechanics during running drills and distance running.” <em>Sports Biomechanics</em> 24, no. 7 (2025): 1974–1989. <a href="https://doi.org/10.1080/14763141.2024.2382804" target="_blank" rel="noopener">doi:10.1080/14763141.2024.2382804</a>.</li>
+            <li>Nicholson, B., Dinsdale, A., Jones, B., and Till, K. “The Training of Short Distance Sprint Performance in Football Code Athletes: A Systematic Review and Meta-Analysis.” <em>Sports Medicine</em> 51 (2021): 1179–1207. <a href="https://doi.org/10.1007/s40279-020-01372-y" target="_blank" rel="noopener">doi:10.1007/s40279-020-01372-y</a>.</li>
+            <li>Matijašević, P., et al. “Development and Validation of a Running Drill Test Battery to Predict 5 m and 20 m Sprint Performance.” <em>International Journal of Exercise Science</em> 18, no. 8 (2025): 1269–1285. <a href="https://doi.org/10.70252/LYKE8231" target="_blank" rel="noopener">doi:10.70252/LYKE8231</a>.</li>
+          </ol>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Movement Field Guide</span>
+      <span>If you wanna move you gotta move!</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const movements = [
+        {
+          id: "horse-stance", number: "01", title: "Horse stance", origin: "Ma Bu · Chinese martial arts",
+          category: "stance", categoryLabel: "Stance", dose: "20–45 seconds · one or two holds", impact: false,
+          summary: "A wide, sustained squat that loads the thighs and hips without equipment.",
+          steps: [
+            "Stand with your feet wider than shoulder width. Turn the toes outward to a comfortable angle.",
+            "Bend your knees and lower your hips as if sitting between your feet. Start higher than you think you need to.",
+            "Let the knees travel in the same general direction as the toes. Keep the feet planted and distribute pressure across the whole foot.",
+            "Keep the torso upright without forcing the lower back into an arch. Relax the shoulders and breathe normally.",
+            "Stand up before your posture or breathing deteriorates."
+          ],
+          benefit: "Sustained muscular loading and lower-body strength endurance in a position that is uncommon in ordinary standing and walking.",
+          caution: "There is no required depth. A high, controlled stance is better than a deep stance held with pain or poor alignment. Do not hold your breath."
+        },
+        {
+          id: "koshiwari", number: "02", title: "Koshiwari: sumo wide squat", origin: "Japanese sumo training",
+          category: "stance", categoryLabel: "Stance", dose: "3–6 controlled repetitions", impact: false,
+          summary: "A slow, moving wide squat; the emphasis is on entering and leaving the position, not holding it.",
+          steps: [
+            "Stand with the feet wider than shoulder width and turn the toes outward comfortably.",
+            "Lower the hips between the feet. Keep the knees aligned with the toes and the feet planted.",
+            "Pause briefly at a depth you can control.",
+            "Press through the feet and return to standing without snapping the knees straight.",
+            "Repeat slowly. Do not bounce at the bottom."
+          ],
+          benefit: "Dynamic loading in a wide stance, with movement through hip and knee flexion. It complements the static horse stance.",
+          caution: "Start with a shallow range. Do not force depth by rounding the back or allowing the feet to roll inward."
+        },
+        {
+          id: "shiko", number: "03", title: "Shiko: sumo leg lift", origin: "Japanese sumo training",
+          category: "balance", categoryLabel: "Balance", dose: "2–4 repetitions per side", impact: false,
+          summary: "Shift onto one leg, lift the other foot, and set it down quietly. Use the controlled version, not the forceful sumo stamp.",
+          steps: [
+            "Stand with the feet wider than shoulder width and bend the knees slightly.",
+            "Shift your weight onto the left leg. Keep the left foot firmly planted.",
+            "Lift the right foot a short distance from the floor. Keep the movement controlled; the knee may bend and open slightly to the side.",
+            "Pause briefly, then place the right foot down quietly.",
+            "Repeat on the other side."
+          ],
+          benefit: "Single-leg support, balance, weight transfer, and control of the foot and ankle. It offers a different demand from a two-legged stance.",
+          caution: "Keep the standing knee soft and the pelvis level. Use a wall or desk for light support if needed. Height is not the goal."
+        },
+        {
+          id: "snap-down", number: "04", title: "Snap-down", origin: "Landing and deceleration drill",
+          category: "impact", categoryLabel: "Landing practice", dose: "3–5 repetitions", impact: false,
+          summary: "A quick drop into a stable athletic stance. No jump is required.",
+          steps: [
+            "Stand upright with the feet about hip width apart and the arms raised comfortably overhead.",
+            "Rise slightly onto the toes.",
+            "Quickly drop the arms and settle into a shallow quarter-squat. Let the hips, knees, and ankles bend together.",
+            "Hold the landing position for two seconds, then stand normally."
+          ],
+          benefit: "Practises rapid force absorption, deceleration, and coordination. It prepares you to land but does not provide the same elastic stimulus as repeated jumping.",
+          caution: "Land with the whole foot in contact with the floor. Let the knees follow the toes. The aim is control, not depth."
+        },
+        {
+          id: "pogo", number: "05", title: "Pogo hops", origin: "Low-amplitude plyometric",
+          category: "impact", categoryLabel: "Impact", dose: "5–10 low hops", impact: true,
+          summary: "Small, quick ankle-dominant hops. Think light spring, not high jump.",
+          steps: [
+            "Stand with the feet about hip width apart and the knees slightly relaxed.",
+            "Make small, quick hops by pushing through the balls of the feet. Let the ankles do most of the work; the knees and hips move only a little.",
+            "Keep the hops low. Land under the body and rebound without deliberately sinking into a squat.",
+            "Stop after five hops. Rest until your breathing and coordination feel normal, then repeat once if it still feels crisp."
+          ],
+          benefit: "Repeated elastic loading of the ankle plantar-flexors and Achilles tendon, with practice in short ground contacts.",
+          caution: "Do not force short contact times if the landings become loud or uncontrolled. Use a level, non-slip surface and suitable footwear."
+        },
+        {
+          id: "vertical-jump", number: "06", title: "Vertical jump with held landing", origin: "Bilateral jump and landing",
+          category: "impact", categoryLabel: "Impact", dose: "3–5 individual jumps", impact: true,
+          summary: "A moderate vertical jump followed by a quiet, balanced landing that you hold for two seconds.",
+          steps: [
+            "Stand with the feet about shoulder width apart.",
+            "Bend the hips and knees slightly and swing the arms naturally.",
+            "Jump vertically using a moderate effort. Start well below your maximum.",
+            "Land on both feet, allowing the ankles, knees, and hips to bend.",
+            "Hold the landing for two seconds. Reset fully before the next jump."
+          ],
+          benefit: "Practises coordinated force production, rapid force absorption, and control of a two-foot landing.",
+          caution: "Jump only as high as you can land comfortably and quietly. Do not chase maximum height in an office break."
+        },
+        {
+          id: "lateral-hops", number: "07", title: "Lateral line hops", origin: "Side-to-side plyometric",
+          category: "impact", categoryLabel: "Impact", dose: "3–5 hops in each direction", impact: true,
+          summary: "Short side-to-side hops over an imaginary line, introducing lateral loading.",
+          steps: [
+            "Stand with both feet together or hip width apart beside an imaginary line.",
+            "Hop a short distance sideways over the line on both feet.",
+            "Land quietly with the knees tracking in the direction of the feet.",
+            "Hop back across the line. Keep the distance small and stop after a few clean repetitions."
+          ],
+          benefit: "Adds side-to-side force production and landing control, which differ from straight vertical jumping.",
+          caution: "Use only after ordinary two-foot jumps feel comfortable. Clear the floor area first."
+        },
+        {
+          id: "a-march", number: "08", title: "A-march", origin: "Sprint-drill family",
+          category: "locomotion", categoryLabel: "Locomotion", dose: "10–20 alternating steps or 5–10 metres", impact: false,
+          summary: "A tall, rhythmic march with alternating knee lift and opposite arm action.",
+          steps: [
+            "Stand tall with the ribs comfortably stacked over the pelvis. Relax the shoulders.",
+            "Lift one knee until the thigh is roughly parallel to the floor, or lower if that is more comfortable.",
+            "Keep the toes pulled gently toward the shin. As the right knee rises, bring the left arm forward; then switch sides.",
+            "Place the lifted foot down beneath the body rather than reaching far ahead.",
+            "March forward slowly and rhythmically."
+          ],
+          benefit: "Alternating hip flexion, ankle positioning, arm-leg coordination, and upright locomotor rhythm. It is the low-impact entry point for sprint drills.",
+          caution: "Use a wall or desk for light balance support if needed."
+        },
+        {
+          id: "a-skip", number: "09", title: "A-skip", origin: "Sprint-drill family",
+          category: "impact", categoryLabel: "Impact", dose: "A few alternating contacts or 5 metres", impact: true,
+          summary: "An A-march with a small hop added. Keep the hops low and the rhythm relaxed.",
+          steps: [
+            "Begin with the upright posture and arm-leg rhythm of the A-march.",
+            "Lift one knee while making a small, quick hop from the opposite foot.",
+            "Land softly on the supporting foot and transfer into the next step.",
+            "Let the arms swing opposite the legs. Keep the foot active and the toes gently drawn toward the shin.",
+            "Move forward in short steps. Do not reach forward with the landing foot or try to jump for height."
+          ],
+          benefit: "Combines locomotor coordination with modest alternating elastic contacts. It bridges marching and jumping.",
+          caution: "It is still an impact movement. Begin with A-marching and add only a few skips at first."
+        },
+        {
+          id: "ankling", number: "10", title: "Ankling", origin: "Sprint-drill family",
+          category: "impact", categoryLabel: "Impact", dose: "One short pass of 5–10 metres", impact: true,
+          summary: "Short, quick steps with little knee lift and active, rhythmic ankles.",
+          steps: [
+            "Stand tall and begin moving forward with very short steps.",
+            "Keep the knees relatively quiet and let the ankles contribute to the spring of each step.",
+            "Place the feet beneath the body. Keep the contacts light and rhythmic.",
+            "Increase the cadence only while the steps remain quiet and controlled."
+          ],
+          benefit: "Repeated low-amplitude foot contacts and rhythm. It overlaps with pogo hops but alternates the legs and moves the body forward.",
+          caution: "Optional rather than essential. Treat it as an impact choice, not a default at every break."
+        },
+        {
+          id: "dribbles", number: "11", title: "Running dribbles", origin: "Sprint-drill family",
+          category: "impact", categoryLabel: "Impact", dose: "One short pass of 5–10 metres", impact: true,
+          summary: "Tiny, quick running steps that gradually allow a little more knee lift.",
+          steps: [
+            "Begin with tiny, quick running steps, keeping the feet close to the floor.",
+            "Maintain a relaxed upright posture and coordinated arm swing.",
+            "Gradually allow the knees to lift a little higher while keeping the rhythm smooth.",
+            "Stop before the movement turns into exaggerated high-knee running or a hard sprint."
+          ],
+          benefit: "Coordination, rhythm, and practice moving through different stride amplitudes.",
+          caution: "Use a short, clear stretch of floor. If space is limited, choose A-marching instead."
+        },
+        {
+          id: "b-skip", number: "12", title: "B-skip", origin: "Sprint-drill family · optional",
+          category: "impact", categoryLabel: "Impact · technical", dose: "A few repetitions over 5 metres", impact: true,
+          summary: "A more technical skip that adds a controlled lower-leg extension to the A-skip pattern.",
+          steps: [
+            "Begin with the knee lift and small hop of an A-skip.",
+            "As the thigh rises, extend the lower leg forward in a controlled way.",
+            "Bring the leg down actively so the foot returns toward the ground beneath the body.",
+            "Alternate sides without reaching far ahead or forcefully pawing at the floor."
+          ],
+          benefit: "Offers a more complex leg-cycling and coordination task. It is not necessary for a general movement practice.",
+          caution: "Only try it if A-skips are already comfortable. Do not force the knee straight or exaggerate the forward reach."
+        },
+        {
+          id: "cloud-hands", number: "13", title: "Cloud Hands", origin: "Tai Chi · Yun Shou",
+          category: "flow", categoryLabel: "Flow", dose: "30–60 seconds", impact: false,
+          summary: "Slow side-to-side weight shifts with coordinated torso turns and rounded arm movements.",
+          steps: [
+            "Stand with the feet a little wider than hip width and the knees relaxed.",
+            "Turn the torso slightly to the left while transferring most of your weight onto the left leg.",
+            "Let the arms move in a relaxed, rounded pattern: one hand rises in front of the chest or face while the other lowers near the waist.",
+            "Slowly turn the torso toward the right and transfer the weight to the right leg. Let the arms change levels as the body turns.",
+            "Continue from side to side. Keep the movement slow and continuous."
+          ],
+          benefit: "Practises balance while moving, with a coordinated rotational task for the hips, torso, and shoulders.",
+          caution: "Keep the feet planted during each weight shift. Do not twist sharply through a planted knee."
+        },
+        {
+          id: "floor-transition", number: "14", title: "Floor-to-standing transition", origin: "Floor-movement skill",
+          category: "floor", categoryLabel: "Floor", dose: "One or two controlled transitions", impact: false,
+          summary: "Move from standing to the floor and return, using a controlled half-kneeling route or another comfortable path.",
+          steps: [
+            "Stand near a stable chair, desk, or wall.",
+            "Step one foot back and lower the rear knee toward the floor. Use your hands for support if needed.",
+            "Bring the rear knee down onto a padded surface. Place the front foot flat on the floor.",
+            "Lean forward slightly, press through the front foot, and return to standing.",
+            "Repeat with the other leg leading. As control improves, try different comfortable routes between standing and sitting on the floor."
+          ],
+          benefit: "Practises leg strength, hip and knee movement, balance, coordination, and a useful everyday skill: getting down to the floor and back up.",
+          caution: "Use a clear, non-slip surface and padding under the knees. Keep stable support within reach. Use your hands whenever needed."
+        },
+        {
+          id: "baduanjin-heavens", number: "15", title: "Baduanjin: Two Hands Hold Up the Heavens", origin: "Eight Brocades · qigong",
+          category: "flow", categoryLabel: "Flow", dose: "3–5 slow repetitions", impact: false,
+          summary: "A slow overhead reach with a controlled return, drawn from the Eight Brocades sequence.",
+          steps: [
+            "Stand with the feet about hip width apart and the knees relaxed.",
+            "Interlace the fingers in front of the lower abdomen, or place the hands together if interlacing is uncomfortable.",
+            "Turn the palms upward and slowly raise the hands in front of the body and overhead.",
+            "Gently lengthen the arms upward without forcing the shoulders or arching the lower back.",
+            "Separate the hands and lower the arms slowly. Repeat three to five times."
+          ],
+          benefit: "A compact practice of reaching, shoulder movement, and coordinated whole-body positioning.",
+          caution: "This is one movement from Baduanjin, not the complete eight-movement sequence. Keep the reach comfortable."
+        },
+        {
+          id: "baduanjin-bow", number: "16", title: "Baduanjin: Drawing the Bow", origin: "Eight Brocades · qigong",
+          category: "flow", categoryLabel: "Flow", dose: "2–4 repetitions per side", impact: false,
+          summary: "A comfortable wide stance with a gentle turn and alternating arm extension.",
+          steps: [
+            "Take a comfortable wide stance and bend the knees slightly.",
+            "Raise the arms in front of the chest. Form a loose fist with one hand and extend the other hand as if drawing a bow.",
+            "Turn the torso gently toward the extended hand. Keep the shoulders relaxed.",
+            "Return to the center and repeat on the other side.",
+            "Perform two to four repetitions per side. Keep the stance high enough to remain comfortable."
+          ],
+          benefit: "Combines a wide stance, gentle trunk rotation, shoulder movement, and coordination.",
+          caution: "This is one movement from Baduanjin, not the complete sequence. Do not force the stance or twist through a planted knee."
+        },
+        {
+          id: "surya-namaskar", number: "17", title: "Surya Namaskar: Sun Salutation", origin: "Yoga · longer option",
+          category: "floor", categoryLabel: "Floor & sequence", dose: "One or two slow rounds", impact: false, quickPick: false,
+          summary: "A flowing sequence linking standing, forward bending, arm support, and floor positions. Better suited to a larger break or home practice.",
+          steps: [
+            "Learn one consistent version from a qualified instructor or reliable demonstration before practising at speed.",
+            "A simple version moves from standing to a forward fold, then to a supported plank or step-back position.",
+            "Move through a comfortable prone or cobra-like extension, then into a downward-facing position.",
+            "Step forward and return to standing, using modified positions when needed."
+          ],
+          benefit: "Links several joint positions and movement patterns in one flowing sequence. It offers more variety than a single posture.",
+          caution: "This is a short movement session, not a discreet 30-second office break. Adapt it for wrists, shoulders, back, knees, and current mobility."
+        }
+      ];
+
+      const list = document.getElementById("movement-list");
+      const search = document.getElementById("movement-search");
+      const status = document.getElementById("menu-status");
+      const noResults = document.getElementById("no-results");
+      const pickButton = document.getElementById("pick-button");
+      const pickButtonText = document.getElementById("pick-button-text");
+      const includeImpact = document.getElementById("include-impact");
+      const pickResult = document.getElementById("pick-result");
+      const pickAnnouncement = document.getElementById("pick-announcement");
+      const filterButtons = Array.from(document.querySelectorAll(".filter-button"));
+      let activeFilter = "all";
+      let previousPick = null;
+
+      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+
+      function renderMovementCards() {
+        list.innerHTML = movements.map((movement) => {
+          const impactTag = movement.impact
+            ? '<span class="tag impact">Impact</span>'
+            : `<span class="tag">${escapeHtml(movement.categoryLabel)}</span>`;
+          return `
+            <details class="movement-card" data-id="${escapeHtml(movement.id)}" data-category="${escapeHtml(movement.category)}">
+              <summary>
+                <span class="movement-number" aria-hidden="true">${escapeHtml(movement.number)}</span>
+                <span class="movement-main">
+                  <span class="movement-title-line">
+                    <span class="movement-title">${escapeHtml(movement.title)}</span>
+                    ${impactTag}
+                  </span>
+                  <span class="movement-summary-text">${escapeHtml(movement.summary)}</span>
+                </span>
+                <span class="movement-dose">${escapeHtml(movement.dose)}</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="movement-detail">
+                <p><strong>${escapeHtml(movement.origin)}</strong></p>
+                <span class="detail-label">How to do it</span>
+                <ol>${movement.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+                <span class="detail-label">What it adds</span>
+                <p class="benefit">${escapeHtml(movement.benefit)}</p>
+                <span class="detail-label">Keep in mind</span>
+                <p class="caution">${escapeHtml(movement.caution)}</p>
+              </div>
+            </details>
+          `;
+        }).join("");
+        applyFilters();
+      }
+
+      function applyFilters() {
+        const query = search.value.trim().toLocaleLowerCase();
+        let shown = 0;
+        movements.forEach((movement) => {
+          const haystack = [movement.title, movement.origin, movement.categoryLabel, movement.summary, movement.dose, movement.benefit, movement.caution, ...movement.steps].join(" ").toLocaleLowerCase();
+          const matchesCategory = activeFilter === "all" || movement.category === activeFilter || (activeFilter === "impact" && movement.impact);
+          const matchesQuery = !query || haystack.includes(query);
+          const visible = matchesCategory && matchesQuery;
+          const card = list.querySelector(`[data-id="${movement.id}"]`);
+          card.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        status.textContent = `${shown} ${shown === 1 ? "movement" : "movements"}`;
+        noResults.hidden = shown !== 0;
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.filter;
+          filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+          applyFilters();
+        });
+      });
+      search.addEventListener("input", applyFilters);
+
+      function renderPick(movement) {
+        const tag = movement.impact
+          ? '<span class="tag impact">Impact</span>'
+          : `<span class="tag">${escapeHtml(movement.categoryLabel)}</span>`;
+        pickResult.innerHTML = `
+          <div class="pick-meta">${tag}<span class="tag">${escapeHtml(movement.origin)}</span></div>
+          <h3 class="pick-name">${escapeHtml(movement.title)}</h3>
+          <p class="pick-dose">${escapeHtml(movement.dose)}</p>
+          <p class="pick-summary">${escapeHtml(movement.summary)}</p>
+          <ol class="pick-steps">${movement.steps.slice(0, 5).map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+          <p class="pick-benefit"><strong>What it adds:</strong> ${escapeHtml(movement.benefit)}</p>
+          <p class="pick-benefit" style="margin-top:.45rem"><strong>Keep in mind:</strong> ${escapeHtml(movement.caution)}</p>
+        `;
+        pickResult.hidden = false;
+        pickAnnouncement.textContent = `Selected ${movement.title}. Suggested dose: ${movement.dose}.`;
+        pickButtonText.textContent = "Pick another";
+      }
+
+      pickButton.addEventListener("click", () => {
+        const pool = movements.filter((movement) => movement.quickPick !== false && (includeImpact.checked || !movement.impact));
+        if (pool.length === 0) {
+          pickResult.innerHTML = '<p class="pick-empty">There are no movements in this selection. Include jumps and skips, or choose from the menu below.</p>';
+          pickResult.hidden = false;
+          pickAnnouncement.textContent = "No quick-pick movements are available with these settings.";
+          return;
+        }
+        let choices = pool.length > 1 ? pool.filter((movement) => movement.id !== previousPick) : pool;
+        const movement = choices[Math.floor(Math.random() * choices.length)];
+        previousPick = movement.id;
+        renderPick(movement);
+      });
+
+      renderMovementCards();
+    })();
+  </script>
+</body>
+</html>
